@@ -1,0 +1,271 @@
+.live-map-container {
+    position: relative;
+    height: calc(100vh - 250px);
+    min-height: 500px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.live-map-container.fullscreen {
+    height: calc(100vh - 180px);
+}
+
+/* Map Controls */
+.map-controls {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.control-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.2rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.control-btn:hover {
+    background: var(--bg-tertiary);
+    border-color: var(--primary-color);
+}
+
+.control-btn.active {
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    color: white;
+    border-color: transparent;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.filter-select {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    cursor: pointer;
+    outline: none;
+}
+
+/* Error Message */
+.error-message {
+    padding: 1rem 1.5rem;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #ef4444;
+    font-size: 0.95rem;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* City Traffic Info */
+.city-traffic-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    border-radius: 12px;
+}
+
+.traffic-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.traffic-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.traffic-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.traffic-value.status-heavy {
+    color: #ef4444;
+}
+
+.traffic-value.status-moderate {
+    color: #f59e0b;
+}
+
+.traffic-value.status-light {
+    color: #fbbf24;
+}
+
+.traffic-value.status-smooth {
+    color: #10b981;
+}
+
+.traffic-badge {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.traffic-badge.status-heavy {
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+}
+
+.traffic-badge.status-moderate {
+    background: rgba(245, 158, 11, 0.2);
+    color: #f59e0b;
+}
+
+.traffic-badge.status-light {
+    background: rgba(251, 191, 36, 0.2);
+    color: #fbbf24;
+}
+
+.traffic-badge.status-smooth {
+    background: rgba(16, 185, 129, 0.2);
+    color: #10b981;
+}
+
+/* Map Legend */
+.map-legend {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    min-width: 200px;
+    z-index: 1000;
+}
+
+.map-legend h4 {
+    margin: 0 0 0.8rem 0;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+}
+
+.legend-items {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.legend-marker {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.legend-marker.slow {
+    background: #ef4444;
+}
+
+.legend-marker.medium {
+    background: #f59e0b;
+}
+
+.legend-marker.fast {
+    background: #10b981;
+}
+
+/* Map Stats */
+.map-stats {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    display: flex;
+    gap: 2rem;
+    z-index: 1000;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .live-map-container {
+        height: calc(100vh - 300px);
+    }
+
+    .map-controls {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .control-btn,
+    .filter-group {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .city-traffic-info {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .map-legend,
+    .map-stats {
+        position: static;
+        margin-top: 1rem;
+    }
+
+    .map-stats {
+        justify-content: space-around;
+    }
+}
