@@ -1,0 +1,37 @@
+.vehicle-marker {
+    background: transparent !important;
+    border: none !important;
+}
+
+.vehicle-marker-container {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+.vehicle-emoji {
+    font-size: 24px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    animation: vehiclePulse 2s ease-in-out infinite;
+}
+
+@keyframes vehiclePulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* Smooth position transitions */
+.leaflet-marker-pane .vehicle-marker {
+    transition: transform 0.5s linear;
+}

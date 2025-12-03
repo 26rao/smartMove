@@ -1,9 +1,13 @@
-import { Sun, Moon, Bell, Search, User } from 'lucide-react';
+import { Sun, Moon, Search } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
+import { useCity } from '../../context/CityContext';
+import AdminMenu from './AdminMenu';
+import NotificationCenter from '../NotificationCenter';
 import './Topbar.css';
 
 const Topbar = ({ isConnected, vehicleCount, congestionScore }) => {
     const { theme, toggleTheme, isDark } = useTheme();
+    const { selectedCity } = useCity();
 
     const getCongestionLevel = (score) => {
         if (score < 30) return { level: 'Low', color: 'success' };
@@ -17,8 +21,16 @@ const Topbar = ({ isConnected, vehicleCount, congestionScore }) => {
         <header className="topbar">
             <div className="topbar-left">
                 <div className="page-title">
-                    <h1>Dashboard</h1>
-                    <p className="page-subtitle">Real-time traffic monitoring</p>
+                    <h1>
+                        SmartMove
+                        {selectedCity && (
+                            <>
+                                <span className="title-separator">—</span>
+                                <span className="city-name">{selectedCity.name}</span>
+                            </>
+                        )}
+                    </h1>
+                    <p className="page-subtitle">Real-time traffic intelligence</p>
                 </div>
             </div>
 
@@ -49,11 +61,8 @@ const Topbar = ({ isConnected, vehicleCount, congestionScore }) => {
                     <Search size={18} />
                 </button>
 
-                {/* Notifications */}
-                <button className="icon-btn" title="Notifications">
-                    <Bell size={18} />
-                    <span className="notification-dot" />
-                </button>
+                {/* Notification Center */}
+                <NotificationCenter />
 
                 {/* Theme Toggle */}
                 <button
@@ -64,13 +73,8 @@ const Topbar = ({ isConnected, vehicleCount, congestionScore }) => {
                     {isDark ? <Sun size={18} /> : <Moon size={18} />}
                 </button>
 
-                {/* User Profile */}
-                <button className="user-btn">
-                    <div className="user-avatar">
-                        <User size={16} />
-                    </div>
-                    <span className="user-name">Admin</span>
-                </button>
+                {/* Admin Menu */}
+                <AdminMenu />
             </div>
         </header>
     );

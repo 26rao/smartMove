@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, useEffect } from 'react';
 import { io } from 'socket.io-client';
-import notify from '../utils/notifications';
+import notify from '../utils/notifications.jsx';
 
 const AppContext = createContext();
 

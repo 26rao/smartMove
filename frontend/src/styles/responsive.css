@@ -1,0 +1,246 @@
+/* Mobile Responsive Styles - Global */
+
+/* Extra Small Devices (phones, less than 576px) */
+@media (max-width: 575.98px) {
+
+    /* Layout */
+    .layout {
+        padding: 0;
+    }
+
+    .main-content {
+        padding: 0.75rem;
+    }
+
+    /* Topbar */
+    .topbar {
+        padding: 0.75rem;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .topbar-left {
+        width: 100%;
+    }
+
+    .page-title h1 {
+        font-size: 1.25rem;
+    }
+
+    .page-subtitle {
+        font-size: 0.75rem;
+    }
+
+    .topbar-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .quick-stats {
+        display: none;
+        /* Hide on very small screens */
+    }
+
+    /* Sidebar */
+    .sidebar {
+        width: 100%;
+        position: fixed;
+        left: -100%;
+        top: 0;
+        bottom: 0;
+        z-index: 1000;
+        transition: left 0.3s ease;
+    }
+
+    .sidebar.open {
+        left: 0;
+    }
+
+    /* Dashboard */
+    .stats-grid {
+        grid-template-columns: 1fr !important;
+        gap: 0.75rem;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1rem;
+    }
+
+    .dashboard-map {
+        height: 350px !important;
+    }
+
+    .section-title {
+        font-size: 1rem;
+        padding: 1rem;
+    }
+
+    /* Cards */
+    .glass {
+        padding: 1rem !important;
+    }
+
+    .stats-card {
+        padding: 1rem;
+    }
+
+    /* Forms */
+    input,
+    select,
+    button {
+        font-size: 16px;
+        /* Prevent zoom on iOS */
+    }
+
+    /* Map */
+    .live-map-container {
+        min-height: 350px;
+    }
+
+    .map-controls {
+        top: 0.5rem;
+        right: 0.5rem;
+        gap: 0.25rem;
+    }
+
+    .map-control-btn {
+        padding: 0.5rem;
+        font-size: 0.75rem;
+    }
+
+    /* Routes Page */
+    .route-form {
+        padding: 1rem;
+    }
+
+    .route-input-group {
+        flex-direction: column;
+    }
+
+    /* Analytics */
+    .analytics-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Modals */
+    .modal-content {
+        width: 95%;
+        margin: 1rem;
+    }
+}
+
+/* Small Devices (landscape phones, 576px and up) */
+@media (min-width: 576px) and (max-width: 767.98px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-map {
+        height: 400px;
+    }
+
+    .quick-stats {
+        display: flex;
+    }
+}
+
+/* Medium Devices (tablets, 768px and up) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sidebar {
+        width: 220px;
+    }
+
+    .main-content {
+        margin-left: 220px;
+    }
+}
+
+/* Large Devices (desktops, 992px and up) */
+@media (min-width: 992px) {
+    .dashboard-grid {
+        grid-template-columns: 2fr 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Extra Large Devices (large desktops, 1200px and up) */
+@media (min-width: 1200px) {
+    .main-content {
+        max-width: 1400px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/* Touch Device Optimizations */
+@media (hover: none) and (pointer: coarse) {
+
+    /* Larger tap targets */
+    button,
+    a,
+    .clickable {
+        min-height: 44px;
+        min-width: 44px;
+    }
+
+    /* Remove hover effects */
+    *:hover {
+        transform: none !important;
+    }
+
+    /* Larger form inputs */
+    input,
+    select,
+    textarea {
+        min-height: 44px;
+        font-size: 16px;
+    }
+}
+
+/* Landscape Orientation */
+@media (max-width: 767.98px) and (orientation: landscape) {
+    .dashboard-map {
+        height: 300px;
+    }
+
+    .topbar {
+        padding: 0.5rem;
+    }
+
+    .page-title h1 {
+        font-size: 1.125rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+
+    .sidebar,
+    .topbar,
+    .map-controls,
+    button {
+        display: none !important;
+    }
+
+    .main-content {
+        margin: 0;
+        padding: 0;
+    }
+
+    .glass {
+        border: 1px solid #ddd;
+        box-shadow: none;
+    }
+}

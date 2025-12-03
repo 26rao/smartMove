@@ -5,6 +5,7 @@ const { Server } = require('socket.io');
 const axios = require('axios');
 const trafficRoutes = require('./routes/traffic');
 const cityRoutes = require('./routes/city');
+const routesAPI = require('./routes/routes');
 
 const app = express();
 const server = http.createServer(app);
@@ -28,6 +29,9 @@ app.set('io', io);
 let activeVehicles = [];
 let congestionScore = 0;
 
+// Make activeVehicles available to routes
+app.set('activeVehicles', activeVehicles);
+
 // Store historical data (last 1 hour)
 let vehicleHistory = [];
 let congestionHistory = [];
@@ -36,6 +40,7 @@ const MAX_HISTORY_ENTRIES = 200; // Keep last 200 data points
 // Routes
 app.use('/api/traffic', trafficRoutes);
 app.use('/api/city', cityRoutes);
+app.use('/api/routes', routesAPI);
 
 // Socket.IO connection handling
 io.on('connection', (socket) => {
@@ -44,6 +49,17 @@ io.on('connection', (socket) => {
     // Send current state to new client
     socket.emit('vehicle_update', { vehicles: activeVehicles });
     socket.emit('congestion_update', { score: congestionScore });
+
+    // Journey tracking events
+    socket.on('journey:join', (journeyId) => {
+        socket.join(`journey-${journeyId}`);
+        console.log(`🚗 Socket ${socket.id} joined journey: ${journeyId}`);
+    });
+
+    socket.on('journey:leave', (journeyId) => {
+        socket.leave(`journey-${journeyId}`);
+        console.log(`🚗 Socket ${socket.id} left journey: ${journeyId}`);
+    });
 
     socket.on('disconnect', () => {
         console.log('❌ Client disconnected:', socket.id);

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Search } from 'lucide-react';
 import axios from 'axios';
-import notify from '../utils/notifications';
+import notify from '../utils/notifications.jsx';
 import './SearchBar.css';
 
 const SearchBar = ({ onCityLoad, onError }) => {
