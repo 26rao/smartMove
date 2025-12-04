@@ -33,13 +33,6 @@ cd backend
 npm install
 ```
 
-Create a `.env` file in the backend directory:
-```
-TOMTOM_KEY=your_tomtom_api_key_here
-CITY_POLL_MS=15000
-PORT=5000
-```
-
 ### 3. Frontend Setup
 ```bash
 cd frontend
